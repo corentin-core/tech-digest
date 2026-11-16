@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tech Digest — 2026-11-16</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tech Digest — 2026-11-16</h1>
+</header>
+<h1 id="tech-digest-hebdo-9-au-16-novembre-2026">📨 Tech Digest hebdo —
+9 au 16 novembre 2026</h1>
+<p><em>Menu, pas liste de tâches — pioche, le non-lu n’est pas une
+dette. Budget total : ~130 min de lecture.</em></p>
+<h2 id="le-pick-de-la-semaine">⭐ Le pick de la semaine</h2>
+<p><code>async</code> <strong>Tokio, channels and poisoned
+locks</strong> · reymom.xyz · ~11 min · <a
+href="https://www.reymom.xyz/blog/rust/2026-11-06-tokio-channels-and-poisoned-locks">lien</a>
+L’auteur fait tourner une tâche Tokio par connexion, qui vit aussi
+longtemps que le processus : une boucle de reconnexion avec une attente
+croissante, une boucle <code>select!</code> sur la socket et trois
+minuteries, et un carnet d’ordres reconstruit à partir d’un instantané
+puis de deltas numérotés pour détecter tout message perdu. La pépite est
+à la fin : un verrou « empoisonné » (marqué inutilisable après une
+panique pendant une écriture) faisait sauter <strong>toutes</strong> les
+écritures suivantes sans un seul log, pendant que la connexion restait
+vivante. L’auteur l’a trouvé par un test, pas en production, et publie
+une petite crate pour le reproduire. → <strong>Pour toi :</strong> c’est
+exactement l’état « cru à jour » qui ne l’est plus, et la tâche de fond
+qui tombe en silence. La vérification par numéro de séquence est aussi
+la bonne réponse à une trame partielle crue complète. Le passage sur la
+sûreté à l’annulation des branches de <code>select!</code> vaut à lui
+seul la lecture.</p>
+<h2 id="à-lire">📚 À lire</h2>
+<ol type="1">
+<li><p><code>rust</code> <strong>Announcing Rust 1.100.0</strong> · Rust
+Blog · ~8 min · <a
+href="https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/">lien</a>
+Après dix ans et cinq tentatives ratées, le type <code>!</code> (« never
+», le type d’un calcul qui ne rend jamais la main) est stable et
+nommable partout, par exemple <code>Result&lt;T, !&gt;</code> pour une
+erreur impossible. La version stabilise aussi <code>DropGuard</code>,
+qui lance une fermeture à chaque sortie de fonction et que
+<code>dismiss</code> désarme, ainsi que le trait <code>Allocator</code>.
+Cargo signale désormais les dépendances inutilisées et peut attendre
+quelques jours avant d’adopter une version fraîchement publiée. →
+<strong>Pour toi :</strong> <code>DropGuard</code> est l’outil direct
+contre le nettoyage oublié sur un chemin d’erreur, et son exemple de
+retour arrière tout-ou-rien est à garder sous le coude. Dans ta
+bibliothèque Rust, <code>Result&lt;_, !&gt;</code> inscrit enfin dans le
+type qu’une opération ne peut pas échouer.</p></li>
+<li><p><code>craft</code> <strong>Designing nextest’s install
+scripts</strong> · sunshowers · ~10 min · <a
+href="https://sunshowers.io/posts/nextest-install-scripts/">lien</a>
+L’auteur de cargo-nextest raconte comment il a utilisé des agents de
+code pour <strong>monter</strong> le niveau d’exigence au lieu de le
+baisser. Les agents ont écrit un banc de test qui injecte des pannes
+(téléchargement interrompu, script tronqué, Ctrl-C), puis 25 heures de
+relecture humaine ont trouvé ce qu’ils avaient raté. Le meilleur exemple
+: un agent avait décidé d’autoriser les redirections de HTTPS vers HTTP
+et l’avait gravé dans les tests, si bien que les relectures automatiques
+suivantes l’ont pris pour un comportement voulu. → <strong>Pour toi
+:</strong> sa règle « l’agent n’écrit aucun commentaire, c’est à moi
+d’expliquer pourquoi le code est ainsi » est une technique de relecture
+réutilisable telle quelle sur tes propres changements assistés.</p></li>
+<li><p><code>rust</code> <strong>Memory Safety Bugs in Rust Standard
+Library</strong> · FORGE Lab · ~18 min · <a
+href="https://forge-blog.github.io/posts/rust-std-memory-safety/">lien</a>
+Des chercheurs ont trouvé dans la bibliothèque standard des cas où du
+Rust entièrement sûr déclenche un comportement indéfini, à cause de code
+<code>unsafe</code> interne trop confiant. Ils les rangent en trois
+motifs :</p>
+<ul>
+<li>croire qu’un appel ne paniquera pas ;</li>
+<li>croire qu’une implémentation fournie par l’utilisateur est correcte
+;</li>
+<li>croire le système sous-jacent.</li>
+</ul>
+<p>Chaque cas vient avec le code fautif et son correctif. → <strong>Pour
+toi :</strong> le premier motif, un invariant cassé un instant puis une
+panique qui saute sa restauration, est la grille de relecture à
+appliquer à la moindre surface <code>unsafe</code> de ta
+bibliothèque.</p></li>
+<li><p><code>perf</code> <strong>Rust Benchmarking: How to Detect
+Performance Regressions in CI</strong> · hotpath.rs · ~20 min · <a
+href="https://hotpath.rs/blog/rust-performance-benchmarking">lien</a>
+L’auteur a lancé le même benchmark 100 fois sur l’intégration continue
+de GitHub sans changer une ligne : la durée réelle varie presque du
+simple au triple, alors que le nombre d’instructions exécutées ne bouge
+quasiment pas et que les octets alloués restent identiques. Il en tire
+une méthode : mesurer des grandeurs déterministes (instructions comptées
+par Callgrind, allocations), connaître leurs pièges, et fixer un budget
+de régression par métrique. → <strong>Pour toi :</strong> c’est la
+démonstration chiffrée qu’un temps mesuré sur une machine partagée se
+lit en variance, pas en moyenne. L’auteur en tire une recette concrète
+pour surveiller la perf d’une CI multi-paquets sans fausses
+alertes.</p></li>
+<li><p><code>c++</code> <strong>Pointer Provenance in Rust vs
+C++</strong> · sofiabelen · ~9 min · <a
+href="https://sofiabelen.github.io/projects/pointer-provenance-in-rust-vs-cpp/">lien</a>
+Clang peut supposer qu’un pointeur passé à une fonction opaque ne touche
+pas une variable locale, parce qu’un pointeur n’est pas qu’une adresse :
+il porte la trace de l’allocation dont il provient, sa « provenance ».
+L’autrice rend la notion visible en lisant la représentation
+intermédiaire de LLVM, puis compare comment Rust et C++ l’exposent. →
+<strong>Pour toi :</strong> ce concept explique une classe de
+comportements indéfinis en C++ et le sens des API de pointeurs stricts
+de Rust, en une lecture courte qui sert tes deux langages.</p></li>
+<li><p><code>c++</code> <strong>clice v1.0 Released: Welcome to Modern
+C++</strong> · ykiko · ~15 min · <a
+href="https://www.ykiko.me/en/articles/2105384023094834022/">lien</a>
+L’auteur a réécrit de zéro un serveur de langage C/C++ en C++23, avec
+:</p>
+<ul>
+<li>des coroutines C++20 sur une bibliothèque de concurrence structurée
+maison ;</li>
+<li>des modules nommés et <code>import std</code> ;</li>
+<li>une sérialisation par réflexion statique à base de templates, et
+<code>std::expected</code> partout.</li>
+</ul>
+<p>Il explique aussi pourquoi il n’a pas simplement amélioré clangd. ⚠️
+C’est l’annonce d’un outil par son auteur : la partie « pourquoi pas
+clangd » est son point de vue, pas une comparaison neutre. →
+<strong>Pour toi :</strong> c’est une vitrine rare du C++ moderne dans
+un vrai programme concurrent, qui coordonne une boucle d’événements, des
+processus et des threads, loin des exemples jouets.</p></li>
+<li><p><code>archi</code> <strong>Breaking a Rust actor cluster on
+purpose, and what it taught us</strong> · Heiko Seeberger · ~6 min · <a
+href="https://heikoseeberger.de/2026-11-09-chaos-verifier/">lien</a> Un
+script casse en boucle cinq nœuds (arrêt brutal, arrêt propre, coupure
+réseau), et un vérificateur ne contrôle l’état du cluster qu’après 30
+secondes de calme, parce que pendant une panne le désaccord entre nœuds
+est normal. Le vérificateur annonçait zéro violation alors que 8
+requêtes avaient échoué : il tolérait ces échecs sans les compter. →
+<strong>Pour toi :</strong> sa leçon « si on tolère des échecs, il faut
+quand même les compter, sinon la tolérance cache le bug » s’applique
+telle quelle aux cycles qui débordent ponctuellement.</p></li>
+</ol>
+<h2 id="stretch-bonus-si-tu-as-le-temps">🚀 Stretch — <em>bonus, si tu
+as le temps</em></h2>
+<ul>
+<li><code>stretch</code> <strong>Choosing QuePaxa, an unusual consensus
+algorithm</strong> · Cloudflare · ~25 min · <a
+href="https://blog.cloudflare.com/choosing-quepaxa/">lien</a> Cloudflare
+explique pourquoi elle a choisi un algorithme de consensus (faire
+s’accorder plusieurs machines sur un même journal) qui n’a pas de chef
+désigné. Les algorithmes classiques comme Raft ou Paxos dépendent d’un
+chef joignable et rapide : sur un réseau mondial instable, une simple
+lenteur ou une détection de panne mal réglée suffit à tout ralentir. →
+<strong>Pour grandir :</strong> c’est du distribué fondamental, raisonné
+par la latence et les dégradations partielles plutôt que par les pannes
+franches. Les sections sur une détection de panne trop lente ou trop
+nerveuse rejoignent ta question des délais et des budgets de temps. La
+seconde moitié, sur le fonctionnement interne de l’algorithme, est
+exigeante.</li>
+</ul>
+<h2 id="métier-bonus">🧭 Métier — <em>bonus</em></h2>
+<ul>
+<li><code>métier</code> <strong>Writing as a Thinking Tool</strong> · <a
+href="https://muratbuffalo.blogspot.com/2026/11/writing-as-thinking-tool.html">lien</a>
+Murat Demirbas défend l’écriture comme moyen de penser : elle sort la
+pensée de la tête et montre les trous de compréhension que la lecture ou
+une conversation avec un LLM laissent passer. Il donne cinq règles
+pratiques, dont séparer le premier jet sans retenue de la correction
+impitoyable. Son texte fait contrepoids au réflexe de déléguer la
+rédaction.</li>
+</ul>
+<h2 id="écho-décosystème-scan-pas-lecture">🎁 Écho d’écosystème —
+<em>scan, pas lecture</em></h2>
+<ul>
+<li><code>écosystème</code> <strong>iddqd, crate de la semaine</strong>
+· <a href="https://docs.rs/iddqd">lien</a> Ses tables associatives
+lisent la clé dans la valeur au lieu de la stocker à part, et n’ont pas
+d’<code>insert</code> ambigu : il faut choisir entre écraser et exiger
+l’unicité. Pas d’usage immédiat pour toi, mais c’est un joli cas
+d’invariant porté par le type.</li>
+<li><code>écosystème</code> <strong>Relax, un JIT Rust par
+makepad</strong> · <a href="https://makepad.github.io/relax/">lien</a>
+Ce compilateur à la volée expérimental recompile les fonctions modifiées
+et les remplace dans le programme en cours d’exécution. Pas actionnable
+pour toi, mais bonne nouvelle pour les temps d’itération en Rust,
+aujourd’hui son point faible.</li>
+</ul>
+</body>
+</html>
