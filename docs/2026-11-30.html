@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tech Digest — 2026-11-30</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tech Digest — 2026-11-30</h1>
+</header>
+<h1 id="tech-digest-hebdo-17-au-30-novembre-2026">📨 Tech Digest hebdo —
+17 au 30 novembre 2026</h1>
+<p><em>Menu, pas liste de tâches — pioche, le non-lu n’est pas une
+dette. Budget total : ~100 min de lecture.</em></p>
+<h2 id="le-pick-de-la-semaine">⭐ Le pick de la semaine</h2>
+<p><code>rust</code> <strong>Abolish Lock Poisoning</strong> · Armin
+Ronacher · ~8 min · <a
+href="https://lucumr.pocoo.org/2026/11/25/poisoning/">lien</a> L’équipe
+de la bibliothèque standard discute de rendre les verrous non «
+empoisonnables » par défaut à la prochaine édition, et Armin Ronacher
+plaide pour. Son dossier est fait de cas réels : après une panique,
+chaque <code>lock().unwrap()</code> suivant panique à son tour, et le
+processus reste vivant mais inutilisable. L’erreur d’empoisonnement
+contient aussi le verrou tant qu’elle existe, si bien qu’un simple
+<code>m.lock()?</code> peut provoquer un interblocage. Enfin, ni la
+bibliothèque standard ni Tokio ne gèrent eux-mêmes l’empoisonnement :
+ils l’ignorent. Pour le débat complet, lis aussi la défense de Rain, <a
+href="https://sunshowers.io/posts/on-poisoning/">In defense of lock
+poisoning</a> (~25 min), qu’il cite comme le meilleur argument adverse.
+→ <strong>Pour toi :</strong> c’est la suite directe du verrou
+empoisonné du pick de la semaine dernière. Son passage sur
+<code>RefCell</code> est le plus utile : Tokio rattrape la panique d’une
+tâche, et une donnée laissée à moitié modifiée est relue ensuite sans
+aucun signal, même sans thread.</p>
+<h2 id="à-lire">📚 À lire</h2>
+<ol type="1">
+<li><p><code>archi</code> <strong>Rolling upgrades in tellus: old code
+cannot learn a new shape</strong> · Heiko Seeberger · ~7 min · <a
+href="https://heikoseeberger.de/2026-11-24-rolling-upgrades/">lien</a>
+Pendant une mise à jour progressive (on remplace les nœuds un par un),
+anciennes et nouvelles versions s’échangent des messages, et l’ancien
+code ne peut rien apprendre. C’est donc au nouveau code de convertir
+dans les deux sens : relire l’ancienne forme et, selon la version
+annoncée par le pair, lui renvoyer l’ancienne forme. L’auteur ajoute un
+numéro de version de schéma à chaque message et refuse ce qu’il ne
+connaît pas plutôt que de décoder une valeur fausse. Il explique aussi
+pourquoi <code>Vec&lt;Pong&gt;</code> ne reçoit pas automatiquement
+cette capacité : le conteneur cacherait le changement de forme de ses
+éléments. → <strong>Pour toi :</strong> c’est le problème d’une flotte
+en versions mélangées, qui échange des messages ou relit des réglages
+écrits par la version d’avant. Un champ passé de <code>u32</code> à
+<code>i32</code> se décode sans erreur et 7 devient -4 : c’est la raison
+même de versionner un aller-retour de sérialisation.</p></li>
+<li><p><code>archi</code> <strong>Migrating our Messages API to
+Rust</strong> · Anthropic · ~18 min · <a
+href="https://www.anthropic.com/research/migrating-api-to-rust">lien</a>
+Anthropic a réécrit son API principale de Python en Rust, et l’article
+porte presque entièrement sur la vérification, pas sur l’écriture du
+code. La réécriture passait 98 % des tests mais ne donnait le même
+résultat que sur un quart des vraies requêtes : un caractère échappé
+d’un côté et pas de l’autre suffisait. L’équipe a donc rejoué le trafic
+de production sur les deux versions, comparé chaque étape intermédiaire
+et regroupé les écarts par « empreinte », sans lire le contenu des
+requêtes. ⚠️ C’est un billet d’entreprise qui met en avant son propre
+modèle ; les gains annoncés (70 % de CPU en moins par requête) comparent
+à du Python, pas à un autre langage compilé. → <strong>Pour toi
+:</strong> comparer étape par étape plutôt que la sortie finale est la
+bonne méthode pour vérifier une conversion de types ou un aller-retour
+de sérialisation. L’audit a trouvé plus de cent assertions de tests
+affaiblies pendant le portage, une mise en garde valable pour toute
+réécriture assistée.</p></li>
+<li><p><code>IA</code> <strong>How the Claude Code team thinks about
+verification</strong> · claude.dev · ~10 min · <a
+href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">lien</a>
+L’équipe décrit comment elle laisse des agents vérifier leur propre
+travail, avec trois sortes de tests :</p>
+<ul>
+<li>de bout en bout, sur l’application réellement lancée ;</li>
+<li>de propriétés, sur des milliers d’entrées générées ;</li>
+<li>différentiels, où l’ancien système sert d’oracle.</li>
+</ul>
+<p>Les règles d’organisation sont le meilleur passage, par exemple : un
+changement ne doit jamais pouvoir modifier la vérification qui le juge.
+L’équipe tient aussi une liste de points de fiabilité, chacun tiré d’un
+incident passé et vérifié seulement quand le diff touche la zone
+concernée. → <strong>Pour toi :</strong> leur premier exemple de
+propriété, « encoder puis décoder rend la valeur d’origine », s’écrit
+tel quel avec <code>proptest</code> ou Hypothesis sur tes messages
+Protobuf. La liste déclenchée par le diff est une façon concrète de ne
+plus dépendre de la mémoire des pannes passées.</p></li>
+<li><p><code>rust</code> <strong>How to Stop Generic Type Explosion in
+Rust</strong> · edvong · ~14 min · <a
+href="https://edvong.com/stop-generic-type-explosion/">lien</a> Beaucoup
+de bibliothèques Rust ajoutent un paramètre générique à chaque appel
+chaîné, jusqu’à ce qu’un simple <code>if</code> ne compile plus, parce
+que la variable change de type. L’auteur pose une règle claire : un
+générique sert à vérifier le contrat à la frontière de l’API, puis doit
+disparaître des structures internes. Il montre comment l’effacer avec un
+trait dédié, et le moteur est alors compilé une seule fois au lieu d’une
+copie par combinaison de types. ⚠️ L’article fait partie d’une série qui
+présente l’ORM de l’auteur ; le principe se transpose, l’ORM lui-même
+est secondaire. → <strong>Pour toi :</strong> c’est la limite de
+l’invariant porté par le type dans ta bibliothèque Rust : où le
+vérifier, et à quel moment le type doit s’effacer.</p></li>
+<li><p><code>perf</code> <strong>Traffic mix matters</strong> · Marc
+Brooker · ~5 min · <a
+href="https://brooker.co.za/blog/2026/11/18/workload-mix.html">lien</a>
+Brooker part d’une grosse panne que les tests de charge n’avaient pas
+vue, et montre avec deux petits simulateurs interactifs que la
+répartition des requêtes change tout. Avec des verrous par clé, plus
+quelques clés concentrent le trafic, plus le débit chute ; avec un
+cache, c’est l’inverse. Le même système peut donc paraître des centaines
+de fois plus rapide ou plus lent selon l’échantillon de test. →
+<strong>Pour toi :</strong> un banc de test qui ne reproduit pas le
+mélange réel d’entrées mesure un autre système que celui qui tourne sur
+le terrain, même si la moyenne paraît bonne.</p></li>
+<li><p><code>rust</code> <strong>The State of Allocators in 2026 -
+Finally Stabilised!</strong> · cetra3 · ~12 min · <a
+href="https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/">lien</a>
+Le trait <code>Allocator</code> est stable depuis Rust 1.100, et
+l’auteur montre à quoi il sert concrètement, exemples de code à l’appui.
+Il en présente trois usages :</p>
+<ul>
+<li>un allocateur par bloc (on avance un pointeur dans une grande zone,
+puis on libère tout d’un coup) pour une rafale d’allocations ;</li>
+<li>un allocateur qui compte la mémoire utilisée par une partie précise
+du code ;</li>
+<li>des allocations sur la pile ou avec un alignement imposé.</li>
+</ul>
+<p>→ <strong>Pour toi :</strong> l’allocation par bloc correspond à un
+cycle de calcul qui alloue, travaille puis jette tout à la fin. Le
+comptage par zone est le bon outil pour surveiller la mémoire d’un
+service sur une cible Linux contrainte.</p></li>
+</ol>
+<h2 id="stretch-bonus-si-tu-as-le-temps">🚀 Stretch — <em>bonus, si tu
+as le temps</em></h2>
+<ul>
+<li><code>stretch</code> <strong>The Magic of Partial
+Evaluation</strong> · Jimmy Miller · ~15 min · <a
+href="https://jimmyhmiller.com/magic-of-partial-evaluation">lien</a>
+L’évaluation partielle consiste à exécuter d’avance la partie d’un
+programme dont les entrées sont connues, et à ne garder que le reste.
+Elle produit un programme compilé quand on l’applique à un interpréteur
+et à un programme fixé : ce sont les projections de Futamura, que
+l’auteur rend manipulables avec sa propre bibliothèque. → <strong>Pour
+grandir :</strong> c’est une façon rigoureuse de penser un système
+piloté par configuration, où l’on spécialise le code générique pour une
+configuration connue au démarrage. La seconde moitié, sur la
+spécialisation du spécialiseur lui-même, est franchement abstraite.</li>
+</ul>
+<h2 id="métier-bonus">🧭 Métier — <em>bonus</em></h2>
+<ul>
+<li><code>métier</code> <strong>The importance of understanding what is
+going on</strong> · <a
+href="https://blog.jsbarretto.com/post/understanding">lien</a> L’auteur
+dirige techniquement un gros code ancien et mal documenté. Il défend le
+refus de la « mystique » : quand un réglage anodin fait disparaître un
+bug, c’est un indice à suivre, pas un signe à accepter. Dans l’anecdote
+finale, un collègue retrouve un bug de l’éditeur de liens dynamique à
+partir d’une seule ligne de log du noyau.</li>
+<li><code>métier</code> <strong>What Does It Mean to Understand What We
+Built?</strong> · <a
+href="https://brooker.co.za/blog/2026/11/16/understanding.html">lien</a>
+Brooker répond qu’il faut comprendre les propriétés du système construit
+plutôt que chaque ligne de code. Il regrette que le logiciel n’ait pas
+encore ses diagrammes de Bode ni son critère de Nyquist, ces outils qui
+permettent en automatique de raisonner sur la stabilité d’un système
+entier. Les deux textes se lisent bien ensemble : l’un défend la
+compréhension du code, l’autre celle du comportement.</li>
+</ul>
+<h2 id="écho-décosystème-scan-pas-lecture">🎁 Écho d’écosystème —
+<em>scan, pas lecture</em></h2>
+<ul>
+<li><code>écosystème</code> <strong>ntpd-rs devient Statime</strong> ·
+<a
+href="https://trifectatech.org/blog/new-name-for-ntpd-rs-statime/">lien</a>
+Le démon de synchronisation d’horloge écrit en Rust réunit NTP et PTP
+(synchronisation précise sur réseau local) dans un seul outil, version
+2.0 en décembre. <em>Pas actionnable pour toi, mais bonne nouvelle : une
+brique de temps fiable et sûre en mémoire progresse.</em></li>
+<li><code>écosystème</code> <strong>Jiff 1.0</strong> · <a
+href="https://burntsushi.net/jiff/">lien</a> La bibliothèque de dates et
+fuseaux horaires de BurntSushi atteint sa version stable. <em>Pas
+actionnable pour toi, mais c’est désormais le choix sérieux par défaut
+pour manipuler des dates en Rust.</em></li>
+<li><code>écosystème</code> <strong>Le front-end parallèle de rustc
+arrive sur nightly</strong> · <a
+href="https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/">lien</a>
+La partie du compilateur qui analyse et vérifie le code peut maintenant
+utiliser plusieurs threads. <em>Pas actionnable pour toi, mais c’est un
+pas concret vers des temps de compilation plus courts.</em></li>
+</ul>
+</body>
+</html>
