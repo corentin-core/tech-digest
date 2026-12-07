@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tech Digest — 2026-12-07</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tech Digest — 2026-12-07</h1>
+</header>
+<h1 id="tech-digest-hebdo-1er-au-7-décembre-2026">📨 Tech Digest hebdo —
+1er au 7 décembre 2026</h1>
+<p><em>Menu, pas liste de tâches — pioche, le non-lu n’est pas une
+dette. Budget total : ~130 min de lecture.</em></p>
+<h2 id="le-pick-de-la-semaine">⭐ Le pick de la semaine</h2>
+<p><code>rust</code> <strong>Building Correct Systems Software</strong>
+· Marc Brooker · ~13 min · <a
+href="https://brooker.co.za/blog/2026/11/30/correctness.html">lien</a>
+Brooker détaille toutes les couches de vérification d’un client de
+verrou distribué écrit en Rust :</p>
+<ul>
+<li>une spécification écrite avant le code ;</li>
+<li>un cœur sans entrées-sorties, séparé du code réseau ;</li>
+<li>des preuves en Lean sur le vrai code ;</li>
+<li>du <em>model checking</em> (exploration exhaustive de tous les états
+d’un petit modèle) ;</li>
+<li>de la simulation déterministe avec injection de pannes.</li>
+</ul>
+<p>Chaque outil tient en un paragraphe, avec ce qu’il couvre et ce qu’il
+ne couvre pas. La section finale reconnaît honnêtement les bugs passés
+au travers. ⚠️ Il n’a pas lu une ligne du code, écrit par un agent
+d’AWS, son employeur : le texte vaut pour la méthode, pas pour l’outil.
+→ <strong>Pour toi :</strong> l’ajout du 4 décembre est le passage clé,
+car tester l’abandon de la tâche à chaque point <code>await</code> a
+trouvé deux bugs que les preuves ne voyaient pas. C’est exactement la
+forme d’une tâche async annulée avant la fin, qui laisse un état cru
+terminé.</p>
+<h2 id="à-lire">📚 À lire</h2>
+<ol type="1">
+<li><p><code>perf</code> <strong>Where your stack lives can move a
+benchmark by 50%</strong> · Heiko Seeberger · ~8 min · <a
+href="https://heikoseeberger.de/2026-12-01-stack-position/">lien</a> Un
+benchmark annonçait 55 % de ralentissement après un ajout de code
+innocent. La vraie cause était une copie mémoire qui chevauchait parfois
+deux pages, selon la position de la pile. L’auteur décale la pile sans
+changer le binaire, puis bâtit une comparaison fiable :</p>
+<ul>
+<li>16 décalages de pile par binaire, jugés sur la médiane ;</li>
+<li>une version comparée à elle-même, comme témoin du bruit ;</li>
+<li>des seuils fixés avant la première mesure.</li>
+</ul>
+<p>⚠️ Le diagnostic lui-même relève de la micro-perf CPU ; c’est la
+méthode de mesure qui se transpose. → <strong>Pour toi :</strong> sur du
+code identique, sa comparaison simple variait de -36 % à +20 %, ce qui
+rappelle de lire une mesure de temps de cycle en distribution plutôt
+qu’en un seul chiffre. Les scripts de mesure viennent du commit parent,
+pour qu’un changement ne puisse jamais assouplir le contrôle qui le
+juge.</p></li>
+<li><p><code>rust</code> <strong>Linear Types Assume
+Convergence</strong> · Yoshua Wuyts · ~8 min · <a
+href="https://blog.yoshuawuyts.com/linear-types-assume-convergence">lien</a>
+Un type linéaire (dont la valeur doit obligatoirement être consommée)
+garantirait qu’un destructeur s’exécute toujours. Rust garantit
+aujourd’hui seulement qu’une valeur n’est pas utilisée deux fois. Wuyts
+montre que cette garantie est incompatible avec tout ce qui ne termine
+jamais : une boucle infinie, <code>process::exit</code> ou une panique
+compilée en <code>abort</code>. Il propose un marqueur <code>!div</code>
+pour les fonctions dont le compilateur peut prouver qu’elles terminent,
+et un premier pas plus modeste, <code>!Forget</code>. → <strong>Pour toi
+:</strong> c’est l’invariant porté par le type poussé jusqu’au
+nettoyage, où « j’ai oublié de libérer » deviendrait une erreur de
+compilation. <code>!Forget</code> est aussi la condition pour des tâches
+async « à portée », dont la fin et le nettoyage sont garantis.</p></li>
+<li><p><code>archi</code> <strong>An OS with no threads - The Actor
+Model</strong> · Tim Misiak · ~13 min · <a
+href="https://www.timdbg.com/posts/dbgos-actor-model/">lien</a> Un
+système d’exploitation expérimental en Rust où tout est un acteur,
+c’est-à-dire un objet qui traite ses messages un par un. Il n’y a ni
+thread, ni verrou, ni mémoire partagée modifiable. Chaque traitement de
+message doit finir dans une fenêtre de temps bornée, sinon le noyau tue
+l’instance. Cette règle permet de remplacer un module à chaud sans
+perdre son état, en migrant les données d’après leur schéma. →
+<strong>Pour toi :</strong> le traitement borné imposé par le système
+est une boucle de contrôle avec budget de temps de cycle, vue sous
+l’angle de l’architecture. La migration hiérarchique de données décrites
+par un schéma est la même question que la migration de réglages entre
+deux versions.</p></li>
+<li><p><code>python</code> <strong>ty 1.0</strong> · Astral · ~9 min ·
+<a href="https://astral.sh/blog/ty-1.0">lien</a> Le vérificateur de
+types Python d’Astral (les auteurs de uv et Ruff), écrit en Rust, passe
+en version stable. Les exemples sont le meilleur passage, comme une
+faute de frappe dans une clé de <code>TypedDict</code> repérée à travers
+un <code>sorted</code>, ou un champ Pydantic strict mal nommé. ⚠️ Les
+mesures de vitesse et de conformité viennent de l’éditeur lui-même ;
+aucune mesure indépendante n’existe encore. → <strong>Pour toi
+:</strong> un <code>uvx ty check</code> sur un de tes services Python
+coûte deux minutes et montre ce que ton vérificateur actuel laisse
+passer.</p></li>
+<li><p><code>c++</code> <strong>C++ Needs to Catch Up, and Fast</strong>
+· Vinnie Falco · ~20 min · <a
+href="https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast">lien</a>
+L’auteur de Boost.Beast explique pourquoi il a écrit son dernier projet
+en Rust. La raison n’est pas la sûreté mémoire : les bibliothèques Rust
+s’assemblent en une ligne de <code>Cargo.toml</code>. Il demande à la
+communauté C++ de cesser d’attendre le comité de normalisation et de
+bâtir des bibliothèques communes sur les coroutines C++20 déjà livrées.
+⚠️ C’est un manifeste qui promeut ses propres bibliothèques (Capy,
+Corosio), et les « 210 000 lignes en 50 jours » ont été écrites avec des
+agents. → <strong>Pour toi :</strong> sa critique du coût d’une
+dépendance en CMake touche directement à l’empaquetage et aux versions
+liées entre paquets. L’exemple réseau final montre l’annulation par
+<code>std::stop_token</code> en C++20.</p></li>
+<li><p><code>IA</code> <strong>Type Errors Cost Our Coding Agents Under
+1% of Their Time</strong> · Evil Martians · ~22 min · <a
+href="https://evilmartians.com/chronicles/type-errors-cost-our-coding-agents-under-one-percent-of-their-time">lien</a>
+Une étude chiffrée contredit une idée reçue : à difficulté égale, les
+agents de code réussissent autant de tâches en langage typé qu’en
+langage dynamique. Les agents lancent rarement le vérificateur de types,
+et quand on les y oblige, ils ne réussissent pas plus de tâches. ⚠️
+Leurs propres essais sont peu nombreux et surtout en Ruby ; l’étude
+mesure la réussite d’une tâche, pas la qualité du code à maintenir
+ensuite.</p></li>
+</ol>
+<h2 id="stretch-bonus-si-tu-as-le-temps">🚀 Stretch — <em>bonus, si tu
+as le temps</em></h2>
+<ul>
+<li><code>stretch</code> <strong>Proof-Oriented Programming in Verus
+vs. Lean</strong> · Will Crichton · ~25 min · <a
+href="https://willcrichton.net/notes/verus-lean-bitset/">lien</a> Le
+même petit ensemble de bits est prouvé correct deux fois, en Verus (des
+preuves écrites dans du Rust) puis en Lean, avec le code des deux côtés.
+La conclusion est nuancée : le langage de spécification de Lean est
+meilleur, mais Verus est l’avenir proche, car il reste du vrai Rust. →
+<strong>Pour grandir :</strong> ça t’ouvre vers la preuve qu’une
+implémentation respecte sa spécification, la marche au-dessus des tests
+de propriétés. Il se lit bien après le pick, où Brooker explique
+pourquoi il a choisi un autre outil que Verus. Les sections de preuves
+sont exigeantes, et on peut les survoler.</li>
+</ul>
+<h2 id="métier-bonus">🧭 Métier — <em>bonus</em></h2>
+<ul>
+<li><code>métier</code> <strong>What are the filter / map / reduce of
+error handling?</strong> · <a
+href="https://ryelang.org/blog/posts/filter-map-reduce-of-error-handling/">lien</a>
+<code>map</code> et <code>filter</code> disent l’intention, là où une
+boucle <code>for</code> force à lire son contenu, mais la gestion
+d’erreurs n’a pas encore fait ce saut. L’auteur du langage Rye propose
+un petit vocabulaire d’intentions : ajouter du contexte puis remonter
+l’erreur, créer une erreur, ou récupérer et continuer. Son argument
+central : une fonction qui n’a pas l’autorité de décider doit traduire
+l’erreur à son niveau puis la remonter.</li>
+<li><code>métier</code> <strong>Why We’re Closing Pull Requests on
+Video.js</strong> · <a
+href="https://videojs.org/blog/closing-external-pull-requests">lien</a>
+Presque toutes les contributions externes étaient écrites par IA, et
+l’équipe relisait du code sans savoir ce qu’on avait demandé à l’agent.
+Leur constat tient en une phrase : écrire le code ne coûte plus rien,
+savoir ce qu’il doit faire coûte toujours autant.</li>
+</ul>
+<h2 id="écho-décosystème-scan-pas-lecture">🎁 Écho d’écosystème —
+<em>scan, pas lecture</em></h2>
+<ul>
+<li><code>écosystème</code> <strong>nvdriver</strong> · <a
+href="https://github.com/QuixiAI/nvdriver">lien</a> Un pilote noyau
+Linux libre en Rust, écrit sans reprendre le code de NVIDIA, vise à
+remplacer complètement le pilote propriétaire des GPU NVIDIA. <em>Pas
+actionnable pour toi, mais c’est un des plus gros pilotes Rust du noyau
+à ce jour.</em></li>
+<li><code>écosystème</code> <strong>CUDA-Oxide 0.5</strong> · <a
+href="https://www.phoronix.com/news/NVIDIA-CUDA-Oxide-0.5">lien</a> Le
+compilateur Rust vers GPU de NVIDIA prouve avec Lean, à la compilation,
+qu’un noyau GPU ne déborde pas de sa mémoire et n’a pas d’accès
+concurrents. <em>Pas actionnable pour toi, mais la preuve sur du Rust
+gagne un terrain industriel de plus.</em></li>
+</ul>
+</body>
+</html>
