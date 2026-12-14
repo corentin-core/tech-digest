@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tech Digest — 2026-12-14</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tech Digest — 2026-12-14</h1>
+</header>
+<h1 id="tech-digest-hebdo-7-au-13-décembre-2026">📨 Tech Digest hebdo —
+7 au 13 décembre 2026</h1>
+<p><em>Menu, pas liste de tâches : pioche, le non-lu n’est pas une
+dette.</em> <em>Budget total : ~195 min de lecture, dont 60 pour un seul
+tutoriel en bas de liste.</em></p>
+<h2 id="le-pick-de-la-semaine">⭐ Le pick de la semaine</h2>
+<p><code>async</code> <strong>Rust Tokio Mutex vs Std Mutex: It’s not
+about performance</strong> · pdiffley.dev · ~14 min · <a
+href="https://pdiffley.dev/blog/rust_tokio_vs_std_mutex">lien</a> On
+conseille le verrou standard plutôt que celui de Tokio « parce qu’il est
+plus rapide », mais 3 ns contre 18 ns ne changent rien à un service. La
+vraie raison est ailleurs : un verrou gardé pendant un
+<code>await</code> sérialise silencieusement tous les appels, et le
+verrou standard refuse souvent de compiler dans ce cas. L’auteur
+explique pourquoi l’erreur apparaît loin de la faute : la future (la
+machine à états générée par <code>async</code>) devient non transférable
+entre threads. Il montre aussi le cas où le code compile quand même et
+bloque tout, puis donne le réglage Clippy
+<code>await_holding_lock = "deny"</code>, qui place l’erreur au bon
+endroit. → <strong>Pour toi :</strong> c’est le même piège en Python
+avec un <code>asyncio.Lock</code> gardé pendant un appel réseau, sauf
+qu’aucun compilateur ne te prévient. La fin montre le bon usage d’un
+verrou async : regrouper des rafraîchissements concurrents pour
+n’envoyer qu’une seule requête.</p>
+<h2 id="à-lire">📚 À lire</h2>
+<ol type="1">
+<li><p><code>rust</code> <strong>Correct Software II: What Went
+Wrong</strong> · Marc Brooker · ~5 min · <a
+href="https://brooker.co.za/blog/2026/12/08/incorrectness.html">lien</a>
+C’est la suite du pick de la semaine dernière : 37 tickets plus tard,
+Brooker liste ce que les preuves et la simulation ont laissé passer. Un
+seul bug touche la sûreté, et il vient d’un <code>fork</code>, absent de
+la spécification. Le reste touche surtout la vivacité, c’est-à-dire «
+quelque chose de bon finit par arriver ». Ce sont des délais manquants
+et des reprises trop lentes, presque toujours dans le code d’intégration
+et de gestion d’erreurs. → <strong>Pour toi :</strong> ses scripts de
+validation comptaient des erreurs d’exécution comme des succès, ce qui
+est exactement la forme d’un résultat avalé. Il avoue aussi ne pas
+savoir encore raisonner sur l’annulation des tâches async en
+Rust.</p></li>
+<li><p><code>rust</code> <strong>Opt-in at the type level</strong> ·
+Heiko Seeberger · ~7 min · <a
+href="https://heikoseeberger.de/2026-12-08-opt-in-at-the-type-level/">lien</a>
+Dans sa bibliothèque d’acteurs, ajouter des minuteries ralentissait tous
+les acteurs, même ceux qui n’en utilisaient aucune. Quatre boucles plus
+malignes ont échoué. La solution est un type associé
+<code>Timers = Timed | Untimed</code>, qui choisit la boucle à la
+compilation. Un acteur sans minuterie ne peut plus en démarrer, et son
+code généré est identique à celui d’avant. L’auteur chiffre honnêtement
+le prix : deux lignes de plus par acteur, et un mode figé par type. →
+<strong>Pour toi :</strong> c’est l’invariant porté par le type appliqué
+à une boucle cadencée, où une capacité optionnelle se déclare au lieu
+d’être testée à chaque cycle.</p></li>
+<li><p><code>craft</code> <strong>Tests as data</strong> · Martin Fowler
+(site) · ~35 min · <a
+href="https://martinfowler.com/articles/tests-as-data.html">lien</a>
+Quand un agent écrit le code, ses tests sont souvent volumineux, collés
+à l’implémentation et réécrits au passage. L’auteur propose de sortir
+les tests du code : un fichier de données lisible (entrée, état, sortie
+attendue) et un petit interpréteur qui les exécute en boîte noire. Les
+sections les plus utiles portent sur les tests d’approbation, qui
+comparent une sortie au résultat validé une fois par un humain, et sur
+les systèmes externes. → <strong>Pour toi :</strong> la forme convient
+bien à un service piloté par configuration. Le scénario d’entrée et les
+messages publiés attendus vivent dans un fichier qu’un agent ne réécrira
+pas en douce.</p></li>
+<li><p><code>perf</code> <strong>If you use Tokio, you should override
+the default allocator</strong> · dial9 · ~14 min · <a
+href="https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/">lien</a>
+Leur désérialisation était neuf fois plus lente en production qu’en
+local, alors que l’analyseur n’était que deux fois plus lent. La cause
+était l’allocateur de la glibc, qui se bloque quand un thread libère la
+mémoire allouée par un autre. Changer d’allocateur a divisé la médiane
+par deux et réduit la queue (p99) d’environ 40 %. ⚠️ Le titre généralise
+trop : sur un même thread, l’écart n’est que de 15 à 20 %, et l’auteur
+admet des mesures approximatives. → <strong>Pour toi :</strong> la
+méthode vaut plus que l’astuce, car leur banc d’essai local sur un
+thread ne reproduisait jamais la production. La leçon clé : un profil
+CPU ne montre pas le temps où un thread dort sur un verrou, d’où la
+mesure de bout en bout, lue en distribution.</p></li>
+<li><p><code>craft</code> <strong>Are your tests slop?</strong> ·
+varoa.net · ~8 min · <a
+href="https://varoa.net/2026/12/07/are-your-tests-slop.html">lien</a>
+Une couverture de 90 % ne dit pas si les tests détectent une erreur. Le
+test par mutation le mesure directement : un outil modifie le code
+exprès, par exemple <code>&gt;=</code> en <code>&lt;</code>, et vérifie
+qu’un test échoue. Leur exemple parlant est une classification «
+réessayer ou abandonner » selon le code HTTP, couverte à 100 % mais sans
+aucune borne vérifiée. ⚠️ Le coût est réel : 12 000 lignes de tests pour
+16 lignes de code corrigé, et une tâche nocturne de plusieurs heures. →
+<strong>Pour toi :</strong> <code>cargo-mutants</code> (Rust) et
+<code>mutmut</code> (Python) font la même chose. Essaie-les d’abord sur
+le module où une borne mal placée coûte le plus cher.</p></li>
+<li><p><code>devtool</code> <strong>Fork Off: fixing an old Tarpaulin
+bug</strong> · xd009642 · ~12 min · <a
+href="https://xd009642.github.io/2026/12/07/fork-off-fixing-an-old-tarpaulin-bug/">lien</a>
+L’auteur de cet outil de couverture de code Rust traque un plantage
+intermittent, vu seulement en intégration continue, sur les tests qui
+lancent des processus. Son code supposait que l’événement « processus
+créé » arrive avant les événements de l’enfant, et sous charge l’ordre
+s’inverse. → <strong>Pour toi :</strong> il a fait sortir le bug en
+reproduisant la CI dans un conteneur bridé à un quart de CPU, puis en
+bouclant jusqu’à l’échec. C’est aussi un bon exemple de descente sous la
+couche applicative (<code>ptrace</code>, <code>/proc</code>) quand les
+journaux ne disent rien.</p></li>
+<li><p><code>c++</code> <strong>Safe C and Safe C++: memory safety
+checked at compile time</strong> · Safe C project · ~5 min · <a
+href="https://safe-c-project.github.io/">lien</a> Ce projet ajoute un
+vérificateur d’emprunts, le principe du <em>borrow checker</em> de Rust,
+à un sous-ensemble de C et de C++ ordinaire. Les corrections proposées
+sont des idiomes modernes, comme <code>std::span</code> à la place d’un
+pointeur et d’une longueur. ⚠️ C’est la page de présentation du projet :
+tous les chiffres, comme les CVE bloquées ou les règles prouvées en
+Lean, viennent de son auteur. → <strong>Pour toi :</strong>
+<code>safec++ -fsyntax-only</code> tourne sans changer ta chaîne de
+compilation, donc un essai sur un service C++ coûte une
+demi-heure.</p></li>
+<li><p><code>rust</code> <strong>Embedded Rust from Scratch</strong> ·
+Rodrigo · ~60 min · <a
+href="https://rodrigodd.github.io/2026/12/05/rust-embedded-from-scratch.html">lien</a>
+Ce tutoriel complet sur microcontrôleur n’utilise aucune bibliothèque
+tierce. Il couvre l’édition de liens, le démarrage, puis des
+abstractions sûres au-dessus des registres, et enfin minuteries,
+interruptions et sections critiques. C’est long, mais chaque étape
+renvoie au commit correspondant. → <strong>Pour toi :</strong> ce n’est
+pas ta cible, puisque tu travailles sur Linux embarqué. Le passage d’une
+carte de registres brute à des types qui interdisent les mauvais accès
+se transpose pourtant tel quel.</p></li>
+</ol>
+<h2 id="stretch-bonus-si-tu-as-le-temps">🚀 Stretch — <em>bonus, si tu
+as le temps</em></h2>
+<ul>
+<li><code>stretch</code> <strong>Kinodynamic planning shouldn’t scare
+you</strong> · Clayton Ramsey · ~20 min · <a
+href="https://claytonwramsey.com/blog/flat-planning/">lien</a> Planifier
+la trajectoire d’un système soumis à sa dynamique, comme une voiture qui
+ne glisse pas de côté, prend d’habitude des secondes. Une astuce
+mathématique, la platitude différentielle, ramène ici le problème à des
+polynômes et le résout en millisecondes. L’auteur raconte aussi deux
+bugs classiques des planificateurs : supposer qu’un pas rapproche
+toujours du but, et qu’un trajet aller vaut le retour. → <strong>Pour
+grandir :</strong> ça t’ouvre le versant « commande » des systèmes
+pilotés, où l’on calcule sous budget de temps. C’est ambitieux, avec des
+équations différentielles, mais l’auteur les rend lisibles.</li>
+</ul>
+<h2 id="métier-bonus">🧭 Métier — <em>bonus</em></h2>
+<ul>
+<li><code>métier</code> <strong>Rust needs to decentralize</strong> · <a
+href="https://jyn.dev/rust-needs-to-decentralize/">lien</a> jyn, qui
+contribue au compilateur, mesure que Rust décide de ses RFC plus
+lentement que tous les langages comparés. Près de la moitié des RFC de
+langage ouvertes en 2023 attendent encore une décision. La proposition
+est d’encourager les variantes de la chaîne d’outils comme terrains
+d’essai, plutôt que de tout faire passer par cinq personnes. C’est une
+bonne réflexion sur la façon dont un gros logiciel garde sa capacité à
+changer.</li>
+</ul>
+<h2 id="écho-décosystème-scan-pas-lecture">🎁 Écho d’écosystème —
+<em>scan, pas lecture</em></h2>
+<ul>
+<li><code>écosystème</code> <strong>Le nouveau solveur de traits est
+stabilisé sur nightly</strong> · <a
+href="https://github.com/rust-lang/rust/pull/164209">lien</a> Son auteur
+parle de « plus gros changement de Rust depuis la 1.0 », après quatre
+ans de travail. <em>Pas actionnable pour toi, mais bonne nouvelle : il
+débloque d’autres améliorations attendues du système de types.</em></li>
+<li><code>écosystème</code> <strong>Anneal</strong> · <a
+href="https://github.com/google/anneal">lien</a> Google publie un
+vérificateur formel pour Rust en Lean 4, pensé d’abord pour prouver le
+code <code>unsafe</code>. <em>Pas actionnable pour toi (version alpha),
+mais bonne nouvelle : la vérification de Rust réel devient un
+outil.</em></li>
+<li><code>écosystème</code> <strong>Finding logic bugs without
+general-purpose bug oracles</strong> · <a
+href="https://www.anthropic.com/research/finding-logic-bugs">lien</a> En
+demandant à un modèle de « prouver » informellement que le Rust sûr est
+bien typé, Anthropic a trouvé plusieurs dizaines de trous de typage dans
+<code>rustc</code>, tous signalés. <em>Pas actionnable pour toi, mais
+bonne nouvelle : ces trous seront bouchés.</em></li>
+</ul>
+</body>
+</html>
