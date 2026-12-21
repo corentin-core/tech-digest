@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tech Digest — 2026-12-21</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tech Digest — 2026-12-21</h1>
+</header>
+<h1 id="tech-digest-hebdo-14-21-décembre-2026">📨 Tech Digest hebdo — 14
+→ 21 décembre 2026</h1>
+<p><em>Menu, pas liste de tâches : pioche, le non-lu n’est pas une
+dette. Budget total : ~111 min de lecture.</em></p>
+<h2 id="le-pick-de-la-semaine">⭐ Le pick de la semaine</h2>
+<p><code>rust</code> <strong>Replacing flume made our actor mailboxes
+faster</strong> · Heiko Seeberger · ~8 min · <a
+href="https://heikoseeberger.de/2026-12-14-replacing-flume/">lien</a>
+L’auteur remplace le canal générique de son framework d’acteurs Rust par
+un canal à un seul destinataire, qui prend un verrou par lot de messages
+au lieu d’un par message. Les temps médians baissent de 24 à 58 % selon
+le test et le processeur. Le vrai intérêt est ailleurs : écrire le canal
+soi-même a forcé l’équipe à définir ce que « fermer » veut dire, et
+cette définition a révélé un bug d’arrêt. → <strong>Pour toi :</strong>
+la première surprise de l’article est la forme exacte d’une tâche async
+mal nettoyée. L’acteur est « terminé », mais sa boîte aux lettres
+accepte encore des messages que personne ne lira, et l’appelant attend
+sa réponse jusqu’au délai d’expiration. La seconde surprise, la mémoire
+qu’une rafale laisse derrière elle, concerne tout service de fond longue
+durée.</p>
+<h2 id="à-lire">📚 À lire</h2>
+<ol type="1">
+<li><p><code>async</code> <strong>An Extra 40 ms on Every Wi-Fi Request:
+iOS Nagle Meets Linux Delayed ACK</strong> · iphone-control · ~11 min ·
+<a
+href="https://derrors.github.io/iphone-control/en/blog/linux-wifi-tcp-quickack">lien</a>
+Un démon Rust bâti sur tokio voit chaque requête Wi-Fi prendre 18 fois
+le temps d’aller-retour réseau. L’auteur trouve la cause sans
+<code>tcpdump</code>, en horodatant chaque lecture et chaque écriture à
+la frontière <code>AsyncRead</code>/<code>AsyncWrite</code>. Le coupable
+est l’algorithme de Nagle de l’iPhone (regrouper les petits envois),
+croisé avec l’accusé de réception différé de Linux (attendre avant
+d’acquitter). Dix lignes de <code>TCP_QUICKACK</code> font passer la
+médiane de 52 à 10 ms. → <strong>Pour toi :</strong> c’est le cas
+d’école où les logs de l’appli disent « OK » mais l’aval voit autre
+chose, et où il faut descendre aux appels système. Le déclencheur est
+très concret : un pair écrit l’en-tête de longueur d’une trame et sa
+charge utile en deux écritures séparées.</p></li>
+<li><p><code>c++</code> <strong>Rewriting Paperback in Rust, Mostly by
+Hand</strong> · quin.fyi · ~13 min · <a
+href="https://quin.fyi/posts/paperback-rust.html">lien</a> L’auteur
+raconte honnêtement la réécriture de son lecteur de documents, du C++
+vers Rust. Dix lignes de C++ mélangent trois sortes de possession
+(<code>unique_ptr</code>, <code>new</code> brut, pointeur emprunté), et
+le use-after-free qui en découle compilait sans broncher. Le compilateur
+Rust refuse la même erreur. La seconde moitié montre que la frontière
+avec une bibliothèque C++ reste dangereuse : la couche d’adaptation a
+demandé 14 corrections de comportement indéfini. → <strong>Pour toi
+:</strong> l’article touche tes deux langages à la fois. Les pièges de
+durée de vie C++ sont ceux de ton quotidien, et la partie Rust montre
+comment réduire la surface <code>unsafe</code> : un
+<code>catch_unwind</code> autour de chaque rappel, et un registre de
+handles invalidé à la destruction des fenêtres.</p></li>
+<li><p><code>archi</code> <strong>Teaching distributed SQLite to agree
+on what time it is</strong> · Philip O’Toole · ~6 min · <a
+href="https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/">lien</a>
+rqlite réplique des requêtes SQL via Raft (un protocole de consensus),
+mais <code>datetime('now')</code> donne une valeur différente sur chaque
+nœud. Au lieu de réécrire le SQL, l’auteur fournit à SQLite une horloge
+contrôlée, qui renvoie l’heure enregistrée dans le journal de
+réplication. Ce seul changement corrige toute une famille de cas que la
+réécriture du SQL ratait. → <strong>Pour toi :</strong> c’est le
+principe qui rend une boucle de contrôle testable et rejouable : on
+pilote la source de temps plutôt que de corriger les entrées une à
+une.</p></li>
+<li><p><code>craft</code> <strong>Three bugs in Anthropic’s verified
+Rattle parser</strong> · modulovalue · ~5 min · <a
+href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">lien</a>
+Un analyseur syntaxique prouvé formellement rejette pourtant des
+programmes valides. La preuve établit seulement que l’analyseur respecte
+sa spécification, et la spécification ne dit pas tout à fait ce que ses
+auteurs voulaient. L’article est court et concret, car chaque bug vient
+avec un programme témoin presque identique qui est accepté. C’est une
+bonne leçon sur ce qu’une preuve ou un test garantit vraiment.</p></li>
+<li><p><code>python</code> <strong>The Limits of Python Function
+Inspection</strong> · Dhruv Ahuja · ~14 min · <a
+href="https://dhruvahuja.me/posts/python-function-inspection/">lien</a>
+L’auteur essaie de savoir, avant exécution, si une fonction Python
+appellera <code>os.listdir</code>. Il parcourt l’arbre syntaxique, suit
+les règles de résolution des noms, et montre précisément où l’analyse
+statique cesse de pouvoir répondre. C’est une bonne visite des
+entrailles du langage. → <strong>Pour toi :</strong> c’est l’outillage
+qu’il faut pour écrire une vérification maison sur du code asyncio, par
+exemple repérer une coroutine appelée sans <code>await</code> (un
+résultat async avalé). Tu en connaîtras aussi les limites.</p></li>
+<li><p><code>rust</code> <strong>Expanding proc macros without executing
+them</strong> · Rust Glancer · ~15 min · <a
+href="https://rust-glancer.github.io/blog/expanding-proc-macros-without-executing-them/">lien</a>
+Un serveur de langage (LSP) rame sur les macros procédurales parce qu’il
+doit exécuter du vrai code pour les développer. L’auteur remarque que
+l’éditeur n’a besoin que de la signature du code généré, et propose donc
+de décrire la macro dans un langage déclaratif étendu. L’idée va dans le
+sens des RFC 3697 et 3698 (macros d’attribut et de dérivation
+déclaratives). Le code d’exemple fait peur, mais le raisonnement est
+clair.</p></li>
+</ol>
+<h2 id="stretch-bonus-si-tu-as-le-temps">🚀 Stretch — <em>bonus, si tu
+as le temps</em></h2>
+<ul>
+<li><code>stretch</code> <strong>Enforcing causally-ordered message
+delivery on the sender’s side</strong> · Lindsey Kuper · ~16 min · <a
+href="https://decomposition.al/blog/2023/01/18/enforcing-causally-ordered-message-delivery-on-the-senders-side/">lien</a>
+Ce texte de 2023 est remonté cette semaine. Il s’agit de garantir que
+les messages arrivent dans l’ordre de cause à effet. L’approche
+classique retient les messages chez le destinataire, celle-ci les
+retient chez l’émetteur, et l’autrice en explore les conséquences,
+questions ouvertes comprises. → <strong>Pour grandir :</strong> c’est du
+raisonnement distribué fondamental sur les horloges et l’ordre des
+messages, dense et assez académique. Il te fait monter d’un cran sur ce
+que « dans l’ordre » veut vraiment dire dans un système de
+messagerie.</li>
+</ul>
+<h2 id="métier-bonus">🧭 Métier — <em>bonus</em></h2>
+<ul>
+<li><code>métier</code> <strong>Some final thoughts for the students in
+my grad PL class</strong> · ~7 min · <a
+href="https://decomposition.al/blog/2026/12/15/some-final-thoughts-for-the-students-in-my-grad-pl-class/">lien</a>
+Une enseignante en langages de programmation défend un « regard de
+concepteur de langage » : beaucoup de problèmes quotidiens sont des
+problèmes de conception de langage déguisés. Son conseil le plus utile :
+face à un comportement inexplicable, construire un mini-langage qui
+reproduit juste ce comportement.</li>
+<li><code>métier</code> <strong>Technical Review at Oxide (RFD
+0801)</strong> · ~16 min · <a
+href="https://rfd.shared.oxide.computer/rfd/0801">lien</a> Oxide
+explique comment son équipe pense la relecture technique à l’ère des
+LLM. Le code reste un artefact qui compte, la relecture de son propre
+travail passe en premier, et l’on relit pour la complexité et la
+compréhensibilité, pas seulement pour les bugs. Les techniques de
+vérification autrefois trop coûteuses, comme les tests par propriétés ou
+le model checking, deviennent abordables.</li>
+</ul>
+<h2 id="écho-décosystème-scan-pas-lecture">🎁 Écho d’écosystème —
+<em>scan, pas lecture</em></h2>
+<ul>
+<li><code>écosystème</code> <strong>RFC : signer l’index de crates.io
+avec TUF</strong> · <a
+href="https://github.com/rust-lang/rfcs/pull/4041">lien</a> Une série de
+RFC veut protéger crates.io et rustup contre la falsification de
+paquets. <em>Pas actionnable pour toi, mais bonne nouvelle pour la
+sécurité de la chaîne d’approvisionnement de tout
+l’écosystème.</em></li>
+<li><code>écosystème</code> <strong>OpenCode remplace Electron par une
+interface Rust native</strong> · <a
+href="https://opencode.ai/changelog/v2.6.0">lien</a> Une application de
+bureau grand public démarre désormais sans Chromium. <em>Pas actionnable
+pour toi, mais c’est un signe de plus que Rust devient crédible pour les
+interfaces.</em></li>
+<li><code>écosystème</code> <strong>Un SDK Rust officiel pour l’API
+Claude</strong> · <a
+href="https://claude.com/changelog/rust-sdk-for-claude-api">lien</a> La
+bêta publique propose des requêtes typées, des réponses en flux et des
+traces OpenTelemetry. <em>Pas actionnable pour toi aujourd’hui, mais
+utile le jour où tu outilles un agent en Rust.</em></li>
+</ul>
+</body>
+</html>
